@@ -1,0 +1,26 @@
+name: Upload release exe to Google Drive
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Download release asset
+      uses: robinraju/release-downloader@v1
+      with:
+        latest: true
+        fileName: "*.exe"
+
+    - name: Upload to Google Drive
+      uses: willo32/google-drive-upload-action@v1
+      with:
+        credentials: ${{ secrets.GDRIVE_CREDENTIALS }}
+        parent_folder_id: ${{ secrets.GDRIVE_FOLDER_ID }}
+        target: "*.exe"
